@@ -18,10 +18,10 @@ use Kirby\Panel\Controller\View\PageViewController;
 use Kirby\Panel\Controller\View\SiteViewController;
 use Kirby\Panel\Controller\View\UserViewController;
 
-// Runs the field with the plugins of the site, so plugins
+// Runs the field with the plugins it is installed with for development, so plugins
 // that replace the same list fields take part.
-$base = dirname(__DIR__, 4);
-require $base . '/vendor/autoload.php';
+require dirname(__DIR__) . '/vendor/autoload.php';
+$plugins = require __DIR__ . '/Support/plugins.php';
 $root = sys_get_temp_dir() . '/state-field-' . bin2hex(random_bytes(6));
 
 $check = static function (bool $condition, string $message): void {
@@ -45,9 +45,9 @@ $fails = static function (Closure $action, string $class, string $message): void
 };
 
 // a fresh app for each request
-$boot = static function (string $path = '', array $request = [], string $user = 'admin', string|null $language = null) use ($base, $root): App {
+$boot = static function (string $path = '', array $request = [], string $user = 'admin', string|null $language = null) use ($plugins, $root): App {
     $app = new App([
-        'roots' => ['index' => $root, 'plugins' => $base . '/site/plugins', 'runtime' => $root . '/runtime'],
+        'roots' => ['index' => $root, 'plugins' => $plugins, 'runtime' => $root . '/runtime'],
         'path' => $path,
         'options' => ['languages' => true, 'api' => ['allowImpersonation' => true]],
         'languages' => [
