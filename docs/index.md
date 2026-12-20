@@ -2,7 +2,8 @@
 
 ## Users
 
-- [Usage](./usage/index.md): Installation, options and blueprints
+- [Usage](./usage/index.md): The field, its options, steps, themes and where it appears
+- [Architecture](./usage/architecture.md): How the plugin builds on Kirby
 
 ## Contributors
 
