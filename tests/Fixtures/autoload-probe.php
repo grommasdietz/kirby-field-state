@@ -9,7 +9,7 @@ $app = new Kirby\Cms\App(['roots' => [
     'index' => $root . '/playground',
     'config' => $root . '/tests/Fixtures/config',
 ]]);
-$plugin = $app->plugin('grommasdietz/state-field');
+$plugin = $app->plugin('grommasdietz/field-state');
 if ($plugin?->root() !== realpath($root)) {
     throw new RuntimeException('The playground did not load the checkout as a plugin.');
 }

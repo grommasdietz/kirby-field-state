@@ -2,7 +2,7 @@
 import fs from "node:fs";
 
 const runtimeMarkers = [
-  "grommasdietz/state-field",
+  "grommasdietz/field-state",
 ];
 const errors = [];
 

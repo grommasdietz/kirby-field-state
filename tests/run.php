@@ -21,7 +21,7 @@ use GrommasDietz\StateField\Tests\Support\TestEnvironment;
 try {
     $kirby = TestEnvironment::boot();
 
-    if ($kirby->plugin('grommasdietz/state-field') === null) {
+    if ($kirby->plugin('grommasdietz/field-state') === null) {
         throw new RuntimeException('Plugin registration failed.');
     }
 

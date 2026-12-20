@@ -29,7 +29,7 @@ labels: bug
 
 ## Setup details
 
-**Kirby State Field version**
+**Kirby Field State version**
 
 <!-- Plugin version or commit hash. -->
 

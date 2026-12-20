@@ -65,7 +65,7 @@ $value = static function (mixed $option, string $environment, string $fallback):
     return $fallback;
 };
 
-$email = $value($options['email'] ?? null, 'KIRBY_USER_EMAIL', 'admin@kirby-state-field.test');
+$email = $value($options['email'] ?? null, 'KIRBY_USER_EMAIL', 'admin@kirby-field-state.test');
 $password = $value($options['password'] ?? null, 'KIRBY_USER_PASSWORD', 'playwright');
 $name = $value($options['name'] ?? null, 'KIRBY_USER_NAME', 'Test Admin');
 $role = $value($options['role'] ?? null, 'KIRBY_USER_ROLE', 'admin');

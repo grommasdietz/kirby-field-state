@@ -169,7 +169,7 @@ class StateField extends SelectField
 
         if ($this->isDisabled() === true || $this->isVisible() === false) {
             throw new PermissionException(
-                key: 'grommasdietz.state-field.disabled',
+                key: 'grommasdietz.field-state.disabled',
                 data: ['label' => $this->label()]
             );
         }
@@ -181,7 +181,7 @@ class StateField extends SelectField
 
         if ($model->version('changes')->isLocked('*') === true) {
             throw new Exception(
-                key: 'grommasdietz.state-field.locked',
+                key: 'grommasdietz.field-state.locked',
                 data: ['user' => $model->version('changes')->lock('*')->user()?->email() ?? '-']
             );
         }
@@ -479,7 +479,7 @@ class StateField extends SelectField
 
         if ($field === null || $field->parent !== null) {
             throw new InvalidArgumentException(
-                key: 'grommasdietz.state-field.parent',
+                key: 'grommasdietz.field-state.parent',
                 data: ['name' => $this->name(), 'query' => $this->parent]
             );
         }

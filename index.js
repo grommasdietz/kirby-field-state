@@ -72,4 +72,4 @@
 				@select="onSelect"
 			/>
 			<k-text-field-preview v-else :column="column" :value="value" />
-		`};window.panel.plugin(`grommasdietz/state-field`,{components:{"k-state-button":i,"k-state-field":a,"k-state-field-button":o,"k-state-field-preview":s}})}
+		`};window.panel.plugin(`grommasdietz/field-state`,{components:{"k-state-button":i,"k-state-field":a,"k-state-field-button":o,"k-state-field-preview":s}})}

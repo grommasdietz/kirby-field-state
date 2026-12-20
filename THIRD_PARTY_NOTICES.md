@@ -1,6 +1,6 @@
 # Third-party notices
 
-Kirby State Field uses the following third-party dependencies:
+Kirby Field State uses the following third-party dependencies:
 
 ---
 

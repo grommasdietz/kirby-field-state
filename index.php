@@ -39,7 +39,7 @@ if (in_array('state', PageCreateDialogController::$fieldTypes, true) === false) 
 }
 
 App::plugin(
-    name: 'grommasdietz/state-field',
+    name: 'grommasdietz/field-state',
     extends: [
         'fields' => [
             'state' => StateField::class,

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 function defaultWebPort() {
-  const repoName = process.cwd().split(/[/\\]/).pop() ?? "kirby-state-field";
+  const repoName = process.cwd().split(/[/\\]/).pop() ?? "kirby-field-state";
   let hash = 0;
 
   for (const character of repoName) {

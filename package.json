@@ -1,5 +1,5 @@
 {
-  "name": "kirby-state-field",
+  "name": "kirby-field-state",
   "version": "1.0.0",
   "description": "A field that shows its value as a themed button with a dropdown or dialog, in forms, view headers and tables",
   "license": "SEE LICENSE IN LICENSE.md",

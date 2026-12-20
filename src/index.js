@@ -515,7 +515,7 @@ import "./index.css";
 		`
 	};
 
-	window.panel.plugin("grommasdietz/state-field", {
+	window.panel.plugin("grommasdietz/field-state", {
 		components: {
 			"k-state-button": stateButton,
 			"k-state-field": field,
