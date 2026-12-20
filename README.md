@@ -120,6 +120,7 @@ The field takes the options of Kirby's `select` field, and these:
 | `action` | Action that a user must be allowed to do, see [Steps](#steps)          | `update`          |
 | `parent` | Query for the model that holds the value, see [below](#another-model) | the field's model |
 | `silent` | `true` saves without a message, see [Messages](#messages)              | `false`           |
+| `visible` | Query whether the field belongs to the model, see [Only for some models](#only-for-some-models) | `true` |
 
 Each option of `options` takes these keys:
 
@@ -177,6 +178,20 @@ phase:
 `action` is the action of the model whose permission the buttons check. With another one than `update`, e.g. `changeStatus`, the value can still change while the fields of the model are read-only.
 
 With names as keys, as above, a blueprint can extend another one and change or add single options.
+
+### Only for some models
+
+`visible` is a query on the model, such as its status. Where it is not true, the field does not exist for the model: no button in the header, an empty cell in tables, no field in forms and dialogs, and the API refuses a value. `when` does the same by the values of other fields.
+
+```yaml
+reply:
+  type: state
+  action: changeStatus
+  visible: page.isListed
+  options:
+    open: Waiting
+    accepted: Accepted
+```
 
 ### Theme
 
@@ -262,7 +277,7 @@ The value is not part of the form then. In a form, the button also saves right a
 
 ## Tests
 
-`composer verify:state-field` runs [tests/state.php](tests/state.php), which is part of `composer verify`. It creates a temporary site with the plugins of this project and checks options, themes, view buttons, forms, table columns, permissions, locks, languages, unsaved changes, the dialog, `parent`, `silent`, `to` and `action`.
+`composer verify:state-field` runs [tests/state.php](tests/state.php), which is part of `composer verify`. It creates a temporary site with the plugins of this project and checks options, themes, view buttons, forms, table columns, permissions, locks, languages, unsaved changes, the dialog, `parent`, `silent`, `to`, `action` and `visible`.
 
 ---
 

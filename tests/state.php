@@ -110,6 +110,7 @@ try {
               plain:
                 value: "{{ page.state }}"
               priority: true
+              review: true
         YAML);
     F::write($root . '/site/blueprints/pages/project.yml', <<<YAML
         title: Project
@@ -163,6 +164,10 @@ try {
               broken:
                 type: state
                 options: site.nothing.here
+              review:
+                type: state
+                visible: "page.slug == 'one'"
+                options: [yes, no]
               rows:
                 type: structure
                 fields:
@@ -187,9 +192,17 @@ try {
 
     F::write($root . '/site/blueprints/pages/letter.yml', <<<YAML
         title: Letter
+        buttons:
+          - status
+          - reply
         options:
           update: false
         fields:
+          reply:
+            type: state
+            action: changeStatus
+            visible: page.isListed
+            options: [yes, no]
           state:
             type: state
             required: true
@@ -310,6 +323,7 @@ try {
     $check($list->columns()['state']['text'] === false, 'Columns must pass `text: false` to the Panel');
     $check($rows['projects/one']['state']['text'] === 'Planned' && $rows['projects/one']['plain'] === 'planned', 'Columns must show the button, columns with a query their value');
     $check($rows['projects/two']['state']['text'] === '—', 'Rows without a value must show a button');
+    $check($rows['projects/one']['review']['text'] === '—' && $rows['projects/two']['review'] === '', 'A field that does not belong to a model must leave its cell empty');
 
     // changes
     $one = static fn (App $app): ModelWithContent => $app->page('projects/one');
@@ -391,6 +405,14 @@ try {
     $letter('paid');
     $check($values() === ['paid'] && $field($boot()->page('letter'), 'state')->toButton()['disabled'] === true, '`to: false` must end the path');
     $fails(fn () => $letter('a', 'other'), Exception::class, 'Other fields must stay locked');
+
+    // a field only for some models, here for listed ones
+    $check($button($boot('panel/pages/letter'), 'letter', 'reply') === null && Form::for($boot()->page('letter'))->field('reply')->isHidden() === true, 'A field that does not belong to the model must have no button and no field');
+    $fails(fn () => $letter('yes', 'reply'), PermissionException::class, 'A field that does not belong to the model must refuse a value');
+    $boot()->page('letter')->changeStatus('listed');
+    $check($button($boot('panel/pages/letter'), 'letter', 'reply')['disabled'] === false, 'Once the model meets the query, the button must appear');
+    $letter('yes', 'reply');
+    $check($boot()->page('letter')->content('en')->get('reply')->value() === 'yes', 'Once the model meets the query, the value must change');
 } finally {
     if (isset($app)) {
         $app->session()->destroy();
@@ -399,4 +421,4 @@ try {
     Dir::remove($root);
 }
 
-echo "State field: options, themes, view buttons, forms, table columns, permissions, locks, languages, unsaved changes, dialog, parents, `to` and `action` passed.\n";
+echo "State field: options, themes, view buttons, forms, table columns, permissions, locks, languages, unsaved changes, dialog, parents, `to`, `action` and `visible` passed.\n";

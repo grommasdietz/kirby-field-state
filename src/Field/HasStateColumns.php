@@ -18,7 +18,9 @@ trait HasStateColumns
         foreach ($this->columns() as $name => $column) {
             // a column with its own query keeps the result
             if (($column['type'] ?? null) === 'state' && ($column['value'] ?? '') === '') {
-                $item[$name] = StateField::for($model, $column['id'] ?? $name)?->toButton();
+                $field = StateField::for($model, $column['id'] ?? $name);
+                // an empty cell, where the field does not belong to the model
+                $item[$name] = $field?->isVisible() === false ? '' : $field?->toButton();
             }
         }
 

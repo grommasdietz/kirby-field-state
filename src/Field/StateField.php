@@ -76,6 +76,15 @@ class StateField extends SelectField
     #[Prop]
     protected bool $silent = false;
 
+    /**
+     * Query whether the field belongs to its model right now, such as
+     * `page.isListed` for sent documents only. Unlike `when`, it reads
+     * the model instead of other fields. Otherwise, there is no button,
+     * no cell in a table and no field in a form.
+     */
+    #[Prop(export: false)]
+    protected bool|string $visible = true;
+
     public function __construct(
         ModelWithContent|null $model = null,
         Fields|null $siblings = null,
@@ -158,7 +167,7 @@ class StateField extends SelectField
         $input    = [$name => is_scalar($value) === true ? (string)$value : ''];
         $language = Language::ensure($this->translate() === true ? 'current' : 'default');
 
-        if ($this->isDisabled() === true) {
+        if ($this->isDisabled() === true || $this->isVisible() === false) {
             throw new PermissionException(
                 key: 'grommasdietz.state-field.disabled',
                 data: ['label' => $this->label()]
@@ -274,6 +283,15 @@ class StateField extends SelectField
     }
 
     /**
+     * A field that does not belong to its model right now
+     * is inactive, like one with an unmet `when` condition
+     */
+    public function isActive(): bool
+    {
+        return $this->isVisible() === true && parent::isActive() === true;
+    }
+
+    /**
      * The view shows the field as a button instead. Dialogs and forms
      * of other fields have no view buttons, so they keep the field.
      */
@@ -283,10 +301,26 @@ class StateField extends SelectField
         $dialog = $kirby->option('panel.slug', 'panel') . '/dialogs/';
         $fields = $this->model()->blueprint()->fields();
 
+        if ($this->isVisible() === false) {
+            return true;
+        }
+
         return
             str_starts_with($kirby->path(), $dialog) === false &&
             $this->siblings()->count() === count($fields) &&
             ViewButtons::includes($this->model(), $this->name()) === true;
+    }
+
+    /**
+     * Whether the field belongs to its model right now, see `visible`
+     */
+    public function isVisible(): bool
+    {
+        if (is_bool($this->visible) === true) {
+            return $this->visible;
+        }
+
+        return (bool)$this->model()->query($this->visible);
     }
 
     public function isStorable(Language $language): bool
@@ -306,6 +340,7 @@ class StateField extends SelectField
     {
         return
             $this->isDisabled() === true ||
+            $this->isVisible() === false ||
             // the last step, only the saved value is left
             count($this->allowed() ?? []) === 1 ||
             $this->model()->guards()->isAvailable($this->action) === false ||
