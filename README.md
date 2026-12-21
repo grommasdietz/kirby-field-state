@@ -1,4 +1,4 @@
-# Kirby Field State
+# Kirby State Field
 
 A `state` field for the [Kirby CMS](https://getkirby.com) Panel that shows its value as one button with text, icon and color. The button opens a dropdown or a dialog, in a form, in the header of a view and in tables.
 

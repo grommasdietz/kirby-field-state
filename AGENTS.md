@@ -1,8 +1,8 @@
 # Agent guide
 
-Repository guide for the Kirby Field State plugin (`grommasdietz/field-state`).
+Repository guide for the Kirby State Field plugin (`grommasdietz/field-state`).
 
-## Field State rules
+## State Field rules
 
 - **Keep it ready-to-install.** Composer and GitHub tag-archive installs must work without running `composer` or `npm`.
 - Plugin entry: `index.php` registers `App::plugin('grommasdietz/field-state', ...)`. PHP code lives under `lib` (namespace `GrommasDietz\\StateField\\`).
