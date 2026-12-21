@@ -245,7 +245,7 @@ The value is not part of the form then. In a form, the button also saves right a
 
 - [kirby-model-drawer](https://github.com/grommasdietz/kirby-model-drawer#readme) shows the button in its drawer, and the lists behind it update
 - [kirby-model-dialog](https://github.com/grommasdietz/kirby-model-dialog#readme) shows the button in the header of its dialog. It always opens the dropdown there, as a second dialog would take the place of the first
-- [kirby-blueprint-open](https://github.com/grommasdietz/kirby-blueprint-open#readme) and [kirby-batch-actions](https://github.com/grommasdietz/kirby-batch-actions#readme) replace the list fields as well. This plugin extends the classes that are registered last, so all features combine
+- [kirby-option-open](https://github.com/grommasdietz/kirby-option-open#readme) and [kirby-batch-actions](https://github.com/grommasdietz/kirby-batch-actions#readme) replace the list fields as well. This plugin extends the classes that are registered last, so all features combine
 - [Kirby Blueprint Areas](https://github.com/grommasdietz/kirby-blueprint-areas) shows the tables in its areas
 
 ---
