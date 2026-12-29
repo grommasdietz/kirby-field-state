@@ -1,8 +1,8 @@
 <?php
 
-use GrommasDietz\StateField\Field\StateField;
 use GrommasDietz\StateField\Dialog\StateDialogController;
 use GrommasDietz\StateField\Field\PageListField;
+use GrommasDietz\StateField\Field\StateField;
 use Kirby\Cms\App;
 use Kirby\Cms\ModelWithContent;
 use Kirby\Data\Data;
@@ -71,7 +71,7 @@ $boot = static function (string $path = '', array $request = [], string $user = 
     return $app;
 };
 
-$button = static function (App $app, string $id, string $name) use ($check): array|null {
+$button = static function (App $app, string $id, string $name): array|null {
     $controller = new PageViewController($app->page($id));
     // the router does this before it calls a view
     $app->trigger('panel.route:before', ['route' => null, 'path' => '', 'method' => 'GET']);
