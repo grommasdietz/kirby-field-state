@@ -4,6 +4,7 @@ namespace GrommasDietz\StateField\Field;
 
 use GrommasDietz\StateField\Dialog\StateDialogController;
 use GrommasDietz\StateField\ViewButtons;
+use Kirby\Cms\Api;
 use Kirby\Cms\App;
 use Kirby\Cms\Language;
 use Kirby\Cms\ModelWithContent;
@@ -141,7 +142,7 @@ class StateField extends SelectField
                 'pattern' => '',
                 'method'  => 'PATCH',
                 'action'  => function () use ($field): array {
-                    /** @var \Kirby\Cms\Api $api */
+                    /** @var Api $api */
                     $api = $this;
 
                     $field->source()->change($api->requestBody('value'));
@@ -259,7 +260,7 @@ class StateField extends SelectField
      * The state field of a model with its saved value,
      * or `null` if the blueprint has no such field
      *
-     * @param bool $siblings Whether to load all fields of the model, for `when` conditions
+     * @param $siblings Whether to load all fields of the model, for `when` conditions
      */
     public static function for(ModelWithContent $model, string $name, bool $siblings = false): self|null
     {
